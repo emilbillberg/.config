@@ -1,0 +1,62 @@
+format          = "$username$hostname$directory$kubernetes$jobs$git_branch$git_status$cmd_duration$line_break$character"
+command_timeout = 2000
+add_newline     = false
+
+[username]
+style_user  = "bold green"
+format      = "[$user]($style) "
+show_always = true
+
+[hostname]
+style    = "bold green"
+format   = "[@$hostname]($style) "
+disabled = true
+
+[directory]
+format            = "[$path]($style)[$read_only]($read_only_style) "
+style             = "bold blue"
+truncation_length = 4
+truncation_symbol = "…/"
+truncate_to_repo  = false
+
+[git_branch]
+format = '[$branch]($style) '
+style  = "bold purple"
+
+[git_status]
+format     = '[$conflicted$stashed$deleted$renamed$modified$untracked$staged$ahead_behind]($style) '
+style      = 'bold purple'
+ahead      = '⇡${count}'
+behind     = '⇣${count}'
+diverged   = '⇡${ahead_count}⇣${behind_count}'
+conflicted = "≠"
+deleted    = "x"
+modified   = "!"
+renamed    = "»"
+staged     = "+"
+stashed    = "*"
+untracked  = "?"
+up_to_date = "✓"
+
+[kubernetes]
+format   = '[$context]($style) '
+disabled = false
+
+[kubernetes.context_aliases]
+"default/api-staging-mrf-doctrin:6443/emilbillberg" = "dev-mrf"
+"default/api-dev-aws-doctrin:6443/emilbillberg" = "dev-aws"
+"default/api-uk-aws-doctrin:6443/emilbillberg" = "production-uk"
+
+[jobs]
+format           = '[$number]($style) '
+style            = "bold red"
+number_threshold = 1
+
+[cmd_duration]
+min_time = 0
+format = "[$duration](bold yellow) "
+
+[character]
+success_symbol = "[➜](bold green)"
+error_symbol = "[✗](bold red)"
+

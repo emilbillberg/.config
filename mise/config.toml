@@ -1,0 +1,19 @@
+[tools]
+bat = "latest"
+bun = "1.4.3"
+flux-operator = "0.61"
+flux2 = "2.8"
+go = "1.27"
+jq = "latest"
+kubectl = "1.35"
+kustomize = "5.8"
+lazygit = "0.66"
+neovim = "0.12"
+node = "24"
+ripgrep = "latest"
+starship = "latest"
+tree-sitter = "latest"
+yq = "latest"
+
+[tasks.hello]
+run = "echo hi"

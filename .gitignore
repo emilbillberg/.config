@@ -1,0 +1,13 @@
+/*
+!.gitignore
+!.sops.yaml
+
+# config
+!gh/
+!git/
+!kanidm
+!lazygit/
+!mise/
+!nvim/
+!starship.toml
+

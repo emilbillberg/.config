@@ -1,0 +1,37 @@
+[alias]
+  br = branch
+  ch = checkout
+  co = commit
+  coa = commit --amend
+  com = commit --message
+  lo = log --decorate --oneline
+  puf = push --force-with-lease
+  st = status
+  gr = git grep --color=always --break --heading
+
+[core]
+  editor = vim
+  excludesfile = ~/.config/git/gitignore
+
+[diff]
+  colorMoved = zebra
+
+[fetch]
+  prune = true
+
+[grep]
+  lineNumber = true
+
+[init]
+  defaultBranch = main
+
+[pull]
+  rebase = true
+
+[push]
+  autoSetupRemote = true
+
+[user]
+  email = 6942721+emilbillberg@users.noreply.github.com
+  name = emilbillberg
+

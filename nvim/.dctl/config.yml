@@ -1,0 +1,34 @@
+sandbox:
+  name: nvim
+  image:
+    name: ghcr.io/doctrinab/dctl/sandbox:0.12.0
+    registryAuth:
+      username: x
+      password:
+        name: gh_dctl_read_package
+  volumes:
+    - hostPath: .
+      mountPath: /workspace
+  resources:
+    cpu: 2
+    memory: 2048
+    rootDisk: 100
+  network:
+    policy: AllowAll
+    # hosts:
+    #   - api.anthropic.com
+    #   - github.com
+    #   - api.github.com
+    #   - .githubusercontent.com
+  envSecrets:
+    CLAUDE_CODE_OAUTH_TOKEN:
+      name: claude_code_oauth_token
+      allowHosts:
+        - api.anthropic.com
+        - platform.claude.com
+        - claude.ai
+    GITHUB_TOKEN:
+      name: gh_dctl_readonly
+      allowHosts:
+        - github.com
+        - api.github.com

@@ -1,0 +1,14 @@
+keybinding:
+  universal:
+    push: '<disabled>'
+
+customCommands:
+  - key: 'P'
+    context: 'global'
+    description: 'Push (with confirmation)'
+    command: 'git push -u origin HEAD'
+    loadingText: 'Pushing...'
+    prompts:
+      - type: 'confirm'
+        title: 'Push'
+        body: 'Push {{.CheckedOutBranch.Name}} to origin?'
